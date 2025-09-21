@@ -1,0 +1,8 @@
+{
+  "patient_id": "demo-001",
+  "desired_doctors": ["cardiology", "dermatology"],
+  "date_range": { "start": "2025-09-15", "end": "2025-09-25" },
+  "time_pref": "afternoon",
+  "same_day": true,
+  "buffer_minutes": 10
+}

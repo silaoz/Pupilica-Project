@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Chat</title>
+
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <div id="chatbot-container" class="">
+    <div id="chatbot-teaser">
+      Buradayım, sana yardımcı olabilirim!
+    </div>
+
+    <div id="chatbot-bubble" tabindex="0" role="button" aria-label="Chatbot'u Aç"></div>
+
+    <div id="chatbot-window" role="region" aria-label="Chatbot">
+      <div id="chatbot-header">
+        <span>Dr. Chat</span>
+        <button id="chatbot-close" aria-label="Chatbot'u Kapat">×</button>
+      </div>
+
+      <div id="chatbot-messages"></div>
+
+      <div id="chatbot-input-area">
+        <input id="chatbot-input" type="text" placeholder="Mesaj yazın..." autocomplete="off" />
+        <button id="chatbot-send-btn" aria-label="Gönder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+               width="24" height="24" fill="white">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/chatbot.js"></script>
+</body>
+</html>

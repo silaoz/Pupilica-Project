@@ -1,0 +1,135 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0; padding: 0;
+}
+
+/* Konteyner (open sınıfı JS ile ekleniyor) */
+#chatbot-container {
+  position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+}
+
+/* Teaser baloncuğu */
+#chatbot-teaser {
+  position: absolute; bottom: 15px; right: 80px;
+  background-color: #fff; color: #333;
+  padding: 10px 15px; border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-size: 14px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  transform: translateY(10px);
+  white-space: nowrap;
+}
+#chatbot-container:not(.open) #chatbot-teaser {
+  opacity: 1; transform: translateY(0); transition-delay: 1s;
+}
+#chatbot-teaser::after {
+  content: ''; position: absolute; bottom: 12px; right: -8px;
+  width: 0; height: 0;
+  border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+  border-left: 8px solid #fff;
+}
+
+/* Açma butonu (kare baloncuk) */
+#chatbot-bubble {
+  width: 60px; height: 60px;
+  background: #00bfff url("hackotan.png") center/cover;
+  border-radius: 10px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 10001; position: relative;
+  transition: opacity .3s ease;
+}
+
+/* Pencere */
+#chatbot-window {
+  position: absolute; bottom: 0; right: 0;
+  width: 380px; height: 550px;
+  border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  display: flex; flex-direction: column; overflow: hidden;
+  transition: opacity .3s ease, transform .3s ease;
+  transform-origin: bottom right; transform: scale(0);
+  opacity: 0; pointer-events: none; background: #fff;
+}
+#chatbot-container.open #chatbot-window { transform: scale(1); opacity: 1; pointer-events: auto; }
+#chatbot-container.open #chatbot-bubble { opacity: 0; pointer-events: none; }
+
+/* Başlık */
+#chatbot-header {
+  background-color: #00BFFF; color: white;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 16px; font-weight: bold;
+}
+#chatbot-close {
+  background: none; border: none; color: white; font-size: 24px; cursor: pointer;
+}
+
+/* Mesaj alanı */
+#chatbot-messages {
+  flex: 1; padding: 20px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  background: #f8f5f5;
+}
+
+/* Mesaj sarmalayıcı + avatar */
+.message-wrapper {
+  display: flex; align-items: flex-start; gap: 10px; max-width: 85%;
+}
+.message-wrapper.bot { align-self: flex-start; }
+
+.message-wrapper.user {
+  align-self: flex-end;
+}
+
+.avatar {
+  width: 40px; height: 40px; border-radius: 6px; object-fit: cover;
+  flex-shrink: 0; margin-top: 5px;
+}
+
+.bot-content-container { display: flex; flex-direction: column; gap: 10px; }
+
+/* Mesaj balonları */
+.message-bubble {
+  padding: 12px 18px; line-height: 1.4;
+  overflow-wrap: break-word; word-wrap: break-word;
+}
+.message-bubble a { word-break: break-all; }
+
+.bot-message {
+  background: #00BFFF; color: #fff;
+
+  border-radius: 20px 20px 20px 5px;
+}
+.user-message {
+  background: #f1f1f1; color: #000;
+  align-self: flex-end;
+  border-radius: 20px 20px 5px 20px; max-width: 85%;
+}
+
+/* Butonlu seçenekler */
+.bot-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.bot-options button {
+  background: #fff; color: #000000;
+  border: 1px solid #000000; border-radius: 20px;
+  padding: 8px 16px; font-size: 14px; cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.bot-options button:hover { background: #000000; color: #fff; }
+
+
+#chatbot-input-area {
+  display: flex; align-items: center; padding: 10px 12px;
+  border-top: 1px solid #ddd; background: #f9f9f9;
+}
+#chatbot-input {
+  flex: 1; padding: 12px 18px; border-radius: 22px;
+  border: 1px solid #ccc; outline: none; font-size: 15px;
+}
+#chatbot-send-btn {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  margin-left: 10px; background: #00BFFF; border: none;
+  width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  transition: background-color .2s;
+}
+#chatbot-send-btn:hover { background-color: #00BFFF; }
+#chatbot-send-btn:disabled { background-color: #999; cursor: not-allowed; }
+#chatbot-send-btn svg { pointer-events: none; }
